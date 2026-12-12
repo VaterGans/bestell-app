@@ -1,0 +1,76 @@
+@font-face {
+    font-display: swap;
+    font-family: 'Palanquin';
+    font-weight: 700;
+    src: url('../assets/fonts/Palanquin/Palanquin-Bold.ttf') format('truetype');
+}
+
+@font-face {
+    font-display: swap;
+    font-family: 'Palanquin';
+    font-weight: 600;
+    src: url('../assets/fonts/Palanquin/Palanquin-SemiBold.ttf') format('truetype');
+}
+
+@font-face {
+    font-display: swap;
+    font-family: 'Palanquin';
+    font-weight: 500;
+    src: url('../assets/fonts/Palanquin/Palanquin-Medium.ttf') format('truetype');
+}
+
+@font-face {
+    font-display: swap;
+    font-family: 'Palanquin';
+    font-weight: 400;
+    src: url('../assets/fonts/Palanquin/Palanquin-Regular.ttf') format('truetype');
+}
+
+@font-face {
+    font-display: swap;
+    font-family: 'Palanquin_Dark';
+    font-weight: 700;
+    src: url('../assets/fonts/Palanquin_Dark/PalanquinDark-Bold.ttf') format('truetype');
+}
+
+@font-face {
+    font-display: swap;
+    font-family: 'Palanquin_Dark';
+    font-weight: 400;
+    src: url('../assets/fonts/Palanquin_Dark/PalanquinDark-Regular.ttf') format('truetype');
+}
+
+body {
+    font-family: 'Palanquin', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 120%;
+    color: var(--dark-grey-font);
+}
+
+h1 {
+    font-family: 'Palanquin_Dark', sans-serif;
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 120%;
+    color: var(--primary-orange);
+}
+
+h2 {
+    font-family: 'Palanquin', sans-serif;
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 120%;
+    text-align: left;
+    color: var(--white-font);
+    margin: 15px;
+}
+
+h3 {
+    font-family: 'Palanquin', sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 100%;
+    text-align: left;
+    color: var(--dark-grey-font);
+}

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Burger House</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="styles/root.css">
+    <link rel="stylesheet" href="styles/fonts.css">
+
+    <script src="script.js" defer></script>
+    <script src="js/db.js" defer></script>
+    <script src="js/templates.js" defer></script>
+</head>
+<body onload="init()" onclick="closeDialog(event)">
+    <header>
+        <nav class="flex center">
+            <div class="content1440 center flex space-between">
+                <img src="assets/img/pic/Logo 02.png" width="93px" height="38px" alt="Logo der Bestell-App">
+                <img src="assets/img/pic/burger-menu.png" class ="burger-menu" alt="Burger Menu">
+            </div>
+        </nav>
+        <div id="hero" class="flex center col">
+            <div class="hero flex center col">
+                <img src="assets/img/photo/header-burgerHouse.jpg" class="hero-image" alt="Kollage der verschiedenen Produkte unseres Restaurants wie Pizza, Burger und Salate aus der Vogelperspektive auf einem holzernen Tisch stehend.">
+                <div id="logo">
+                    <img src="assets/img/pic/logo-burgerHouse.png" class="logo-burgerHouse">
+                </div>
+            </div>
+            <div id="logo-and-title" class="flex col center">
+                <div id="title">
+                    <h1 id="burger-house">Burger<span class="dark_grey_font">House</span></h1>
+                    <div id="social-proof">
+                        <img src="assets/img/pic/star.png" alt="Sternsymbol für die Bewertung">
+                        <span class="rating">4,1</span>
+                        <span class="rater">&#40;317&#41;</span>
+                    </div>
+                </div>
+                <div id="subtitle">The best of Burgers, Pizza, and Greens, all in one great place.</div>
+            </div>
+        </div>
+    </header>
+    <main>
+        <section id="basket">
+            <div id="basketArea">
+                <button id="basketButton" class="yourBasket " onclick="openBasket()">Your Basket</button>
+                <button id="basketIcon" class="yourBasket" onclick="openBasket()"></button>
+                <button id="basketClosing" class="closing hidden" onclick="closeBasket()" tabindex="0" aria-label="Warenkorb schließen">
+                    <img src="assets/img/pic/close.png">
+                </button>
+                <div id="yourBasket" class="yourBasket hidden">
+                    <h2>Your Basket</h2>
+                    <div id="emptyBasket" class="">
+                        <div id="basketContent">
+                            <p>Nothing here!<br>Go ahead and find somethin delicious!</p>
+                            <img src="assets/img/pic/basket.png" width="128">
+                        </div>
+                    </div>
+                    <div id="basket-with-items" class="hidden">
+                        <div id="basketItemArea">
+                            <div id="basketItem">
+                                <div id="basketItemName">fff</div>
+                                <div id="basket_quantity-and-price">
+                                    <div id="basketItemQuantity"><img src="assets/img/pic/trash.png"></div>
+                                    <div id="basketItemPrice">ff</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="bill">
+                            <table>
+                                <tr>
+                                    <td>Subtotal</td>
+                                    <td id="subtotal"></td>
+                                </tr>
+                                <tr>
+                                    <td id="deliveryFee">Delivery Fee</td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td>Total</td>
+                                    <td id="totalAmount"></td>
+                                </tr>
+                            </table>
+                        </div>
+                        <button id="orderNow" onclick='finishOrder(event)'>Buy now!</button>
+                    </div>
+                </div>
+            </div>
+            <dialog id="orderConfirmation" aria-labelledby="Order confirmened" aria-details="This Dialogbox confirms user about a succesfull order">
+                <section class="frame" onclick="stayOpen(event)">
+                    <div id="closing-line">
+                        <button class="closing" onclick="closeDialog()" tabindex="0" aria-label="Dialogbox schließen">
+                            <img src="assets/img/pic/close.png">
+                        </button>
+                    </div>
+                    <div id="confirmationBundle">
+                        <img src="assets/img/pic/lorry.png" class="lorry-mirror">
+                        <div id="conf-title">Order Confirmend!</div>
+                        <div id="conf-subtitle">Your Food is in the Way!</div>
+                    </div>
+                </section>
+            </dialog>
+        </section>
+        <div id="articles">
+            <section id="cat0">
+                <div class="catHeaderBG">
+                    <div class="content1440 catHeader">
+                        <img src="assets/img/pic/label-burger.png" height="91px" class="CatIconSize">
+                        <h2 id="Cat0">Kategorie</h2>
+                    </div>
+                </div>
+                <div class="catItemsArea">
+                    <div class="content1440 flex col gap15">
+                        <div id="itemWrapper">
+                            <img src="assets/img/photo/B_all-meat.jpg" class="itemPic">
+                            <div class="title-and-ingredients flex col">
+                                <div class="itemTitle">Titel des Produkts</div>
+                                <div class="itemIngredients">Zutat 1, Zutat2, Zutat3</div>
+                            </div>
+                            <div class="price-and-basketButton flex col">
+                                <div class="itemPrice">99,99€</div>
+                                <button id="" class="basket">Add to basket</button>
+                            </div>
+                        </div>
+                        <div id="itemWrapper">
+                            <img src="assets/img/photo/B_all-meat.jpg" class="itemPic">
+                            <div class="title-and-ingredients flex col">
+                                <div class="itemTitle">Titel des Produkts</div>
+                                <div class="itemIngredients">Zutat 1, Zutat2, Zutat3</div>
+                            </div>
+                            <div class="price-and-basketButton flex col">
+                                <div class="itemPrice">99,99€</div>
+                                <button id="" class="basket">Add to basket</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section id="cat0">
+                <div class="catHeaderBG">
+                    <div class="content1440 catHeader">
+                        <img src="assets/img/pic/label-pizza.png" height="91px" class="CatIconSize">
+                        <h2 id="Cat0">Kategorie</h2>
+                    </div>
+                </div>
+                <div class="catItemsArea">
+                    <div class="content1440 flex col gap15">
+                        <div id="itemWrapper">
+                            <img src="assets/img/photo/B_all-meat.jpg" class="itemPic">
+                            <div class="title-and-ingredients flex col">
+                                <div class="itemTitle">Titel des Produkts</div>
+                                <div class="itemIngredients">Zutat 1, Zutat2, Zutat3</div>
+                            </div>
+                            <div class="price-and-basketButton flex col">
+                                <div class="itemPrice">99,99€</div>
+                                <button id="" class="basket">Add to basket</button>
+                            </div>
+                        </div>
+                        <div id="itemWrapper">
+                            <img src="assets/img/photo/B_all-meat.jpg" class="itemPic">
+                            <div class="title-and-ingredients flex col">
+                                <div class="itemTitle">Titel des Produkts</div>
+                                <div class="itemIngredients">Zutat 1, Zutat2, Zutat3</div>
+                            </div>
+                            <div class="price-and-basketButton flex col">
+                                <div class="itemPrice">99,99€</div>
+                                <button id="" class="basket">Add to basket</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <footer>
+        <img src="assets/img/pic/home-dark.png" alt="Zur Startseite">
+        <img src="assets/img/pic/user-dark.png" alt="Zum Profil">
+        <img src="assets/img/pic/logo-dark.png" alt="Über uns">
+        <img src="assets/img/pic/basket-dark.png" alt="Zum Einkaufswagen" onclick="openBasket()">
+    </footer>
+</body>
+</html>
