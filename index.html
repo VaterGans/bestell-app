@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="de">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
+
     <title>Burger House</title>
+    <link rel="icon" type="image/png" href="assets/img/pic/favicon.ico">
 
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="styles/root.css">
@@ -14,17 +16,19 @@
     <script src="js/db.js" defer></script>
     <script src="js/templates.js" defer></script>
 </head>
+
 <body onload="init()" onclick="closeDialog(event)">
     <header>
         <nav class="flex center">
             <div class="content1440 center flex space-between">
                 <img src="assets/img/pic/Logo 02.png" width="93px" height="38px" alt="Logo der Bestell-App">
-                <img src="assets/img/pic/burger-menu.png" class ="burger-menu" alt="Burger Menu">
+                <img src="assets/img/pic/burger-menu.png" class="burger-menu" alt="Burger Menu">
             </div>
         </nav>
         <div id="hero" class="flex center col">
             <div class="hero flex center col">
-                <img src="assets/img/photo/header-burgerHouse.jpg" class="hero-image" alt="Kollage der verschiedenen Produkte unseres Restaurants wie Pizza, Burger und Salate aus der Vogelperspektive auf einem holzernen Tisch stehend.">
+                <img src="assets/img/photo/header-burgerHouse.jpg" class="hero-image"
+                    alt="Kollage der verschiedenen Produkte unseres Restaurants wie Pizza, Burger und Salate aus der Vogelperspektive auf einem holzernen Tisch stehend.">
                 <div id="logo">
                     <img src="assets/img/pic/logo-burgerHouse.png" class="logo-burgerHouse">
                 </div>
@@ -49,7 +53,8 @@
                 <button id="basketIcon" class="yourBasket" onclick="openBasket()">
                     <div id="basketIconCounterItems"></div>
                 </button>
-                <button id="basketClosing" class="closing hidden" onclick="closeBasket()" tabindex="0" aria-label="Warenkorb schließen">
+                <button id="basketClosing" class="closing hidden" onclick="closeBasket()" tabindex="0"
+                    aria-label="Warenkorb schließen">
                     <img src="assets/img/pic/close.png">
                 </button>
                 <div id="yourBasket" class="yourBasket hidden">
@@ -86,7 +91,7 @@
                                 </tr>
                             </table>
                         </div>
-                        <div id="">
+                        <div id="delivering">
                             <p class="free-delivery">* Free delivery from 20€ or if collecting in person</p>
                             <div id="collecting">
                                 <label class="switch">
@@ -100,7 +105,8 @@
                     </div>
                 </div>
             </div>
-            <dialog id="orderConfirmation" aria-labelledby="Order confirmened" aria-details="This Dialogbox confirms user about a succesfull order">
+            <dialog id="orderConfirmation" aria-labelledby="Order confirmened"
+                aria-details="This Dialogbox confirms user about a succesfull order">
                 <section class="frame" onclick="stayOpen(event)">
                     <div id="closing-line">
                         <button class="closing" onclick="closeDialog()" tabindex="0" aria-label="Dialogbox schließen">
@@ -201,4 +207,5 @@
         </div>
     </footer>
 </body>
+
 </html>

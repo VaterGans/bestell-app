@@ -1,8 +1,8 @@
 let foods = [
     {
-        "categoryName" : "Burger",
-        "categoryImage" : "assets/img/pic/label-burger.png",
-        "categoryInfo" : "",
+        "categoryName": "Burger",
+        "categoryImage": "assets/img/pic/label-burger.png",
+        "categoryInfo": "",
         "items": [
             {
                 "id": 11,
@@ -167,8 +167,8 @@ let foods = [
     },
     {
         "categoryName": "Pizza",
-        "categoryImage" : "assets/img/pic/label-pizza.png",
-        "categoryInfo" : " (30cm)",
+        "categoryImage": "assets/img/pic/label-pizza.png",
+        "categoryInfo": " (30cm)",
         "items": [
             {
                 "id": 21,
@@ -305,8 +305,8 @@ let foods = [
     },
     {
         "categoryName": "Salad",
-        "categoryImage" : "assets/img/pic/label-salat.png",
-        "categoryInfo" : "",
+        "categoryImage": "assets/img/pic/label-salat.png",
+        "categoryInfo": "",
         "items": [
             {
                 "id": 31,
@@ -508,4 +508,4 @@ let addedIngredients = [
     },
 ]
 
-/* let basket = []; */
+let basket = [];
