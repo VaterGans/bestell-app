@@ -54,7 +54,7 @@ function templateBill (totalPrice, subTotalPrice, deliveryFee) {
                     <td id="$subtotal" align="right">${subTotalPrice.toLocaleString("de-DE", { minimumFractionDigits: 2 })} €</td>
                 </tr>
                 <tr>
-                    <td>Delivery Fee</td>
+                    <td>Delivery Fee*</td>
                     <td id="deliveryFee" align="right">${deliveryFee.toLocaleString("de-DE", { minimumFractionDigits: 2 })} €</td>
                 </tr>
                 <tr>

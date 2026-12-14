@@ -4,11 +4,15 @@ let emptyBasket = document.getElementById("emptyBasket");
 let basketWithItems = document.getElementById("basket-with-items");
 let basketButton = document.getElementById("basketButton");
 let basketIcon = document.getElementById("basketIcon");
+let basketIconCounterItems = document.getElementById("basketIconCounterItems");
 let yourBasket = document.getElementById("yourBasket");
 let basketClosing = document.getElementById("basketClosing");
 let bill = document.getElementById("bill");
 let orderButton = document.getElementById("orderNow");
 let dialogRef = document.getElementById("orderConfirmation");
+let counterItemsFooter = document.getElementById("counterItemsFooter");
+let basketImage = document.getElementById("basketImage");
+let isDelivery = true;
 
 
 function init() {
@@ -56,6 +60,8 @@ function moveItemsToBasket(id){
     isItemAlreadyInBasket(itemInJson);
     changeToAdded(id, itemInJson);
     renderBasket(basket);
+    updateBasketIcon();
+    updateBasketItemAmount();
 }
 
 function getItemInJson(id){
@@ -70,7 +76,6 @@ function isItemAlreadyInBasket(currentItem){
         currentItem.inBasket = true;
         currentItem.quantity++;
         basket.push(currentItem);
-
     } else {
         currentItem.quantity++;
     }
@@ -123,6 +128,8 @@ function removeFromBasket(indexBasket, id){
     basket.splice(indexBasket, 1);
     changeBasket(basket);
     renderAdded(id, itemInJson.quantity);
+    updateBasketIcon();
+    updateBasketItemAmount();
 }
 
 function renderBasket(basket){
@@ -167,6 +174,8 @@ function increaseItemByOne(index){
     let id = basket[index].id;
     let quantity = basket[index].quantity;
     renderAdded(id, quantity);
+    updateBasketIcon();
+    updateBasketItemAmount();
 }
 
 function decreaseItemByOne(index){
@@ -175,12 +184,15 @@ function decreaseItemByOne(index){
     let id = basket[index].id;
     let quantity = basket[index].quantity;
     renderAdded(id, quantity);
+    updateBasketIcon();
+    updateBasketItemAmount();
 }
 
 function getBill(){
     let totalPrice = 0;
     let subTotalPrice = 0;
     let deliveryFee = 4.99;
+
     for (let indexBasket = 0; indexBasket < basket.length; indexBasket++) {
         subTotalPrice += basket[indexBasket].price*basket[indexBasket].quantity;
     }
@@ -189,10 +201,27 @@ function getBill(){
         deliveryFee = 0;
     }
 
+    if (!isDelivery){
+        deliveryFee = 0;
+    }
+
     totalPrice = subTotalPrice + deliveryFee;
 
     bill.innerHTML = templateBill(totalPrice, subTotalPrice, deliveryFee);
     return totalPrice;
+}
+
+function changeDeliveryCollecting(){
+    let delivery = document.getElementById("delivery");
+    let collectingText = document.getElementById("collectingText");
+    if (delivery.checked){
+        collectingText.innerHTML = "Delivering";
+    } else {
+        collectingText.innerHTML = "Collecting in person";
+    }
+    isDelivery = delivery.checked;
+    getBill();
+    renderOrderButton()
 }
 
 function renderOrderButton(){
@@ -224,8 +253,6 @@ function stayOpen(event) {
 }
 
 function openBasket() {
-    basketButton.classList.remove("basket-animation-close");
-    basketIcon.classList.remove("icon-animation-close");
     basketButton.classList.add("basket-animation-open");
     basketIcon.classList.add("icon-animation-open");
     for (let item of itemWrapper) {
@@ -237,18 +264,54 @@ function openBasket() {
         basketIcon.classList.add("hidden");
         yourBasket.classList.remove("hidden");
         basketClosing.classList.remove("hidden");
+        basketButton.classList.remove("basket-animation-open");
+        basketIcon.classList.remove("icon-animation-open");
     }, 1200);
 }
 
 function closeBasket() {
     yourBasket.classList.add("hidden");
-    basketButton.classList.remove("basket-animation-open", "hidden");
+    basketButton.classList.remove("hidden");
     basketButton.classList.add("basket-animation-close");
-    basketIcon.classList.remove("icon-animation-open", "hidden");
+    basketIcon.classList.remove("hidden");
     basketIcon.classList.add("icon-animation-close");
     basketClosing.classList.add("hidden");
     for (let item of itemWrapper) {
         item.classList.add("width-closed-basket");
         item.classList.remove("width-open-basket");
+    }
+    setTimeout(function() {
+        basketButton.classList.remove("basket-animation-close");
+        basketIcon.classList.remove("icon-animation-close");
+    }, 1200);
+}
+
+function getCurrentBasketTotalItems(){
+    let totalAmount = 0;
+    for (let indexItems = 0; indexItems < basket.length; indexItems++) {
+        totalAmount += basket[indexItems].quantity;
+    }
+    return totalAmount;
+}
+
+function updateBasketIcon(){
+    if (getCurrentBasketTotalItems() == 0) {
+        basketImage.style.backgroundImage = "url(assets/img/pic/basket-dark.png)";
+        basketIcon.style.backgroundImage = "url(assets/img/pic/basket.png)";
+    } else {
+        basketImage.style.backgroundImage = "url(assets/img/pic/basket-filled.svg)";
+        basketIcon.style.backgroundImage = "url(assets/img/pic/basket-filled.svg)";
+    }
+}
+
+function updateBasketItemAmount(){
+    counterItemsFooter.innerHTML = getCurrentBasketTotalItems();
+    basketIconCounterItems.innerHTML = getCurrentBasketTotalItems();
+    if(getCurrentBasketTotalItems() == 0){
+        counterItemsFooter.style.visibility="hidden";
+        basketIconCounterItems.style.visibility="hidden";
+    } else {
+        counterItemsFooter.style.visibility="visible";
+        basketIconCounterItems.style.visibility="visible";
     }
 }

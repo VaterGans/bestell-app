@@ -46,7 +46,9 @@
         <section id="basket">
             <div id="basketArea">
                 <button id="basketButton" class="yourBasket " onclick="openBasket()">Your Basket</button>
-                <button id="basketIcon" class="yourBasket" onclick="openBasket()"></button>
+                <button id="basketIcon" class="yourBasket" onclick="openBasket()">
+                    <div id="basketIconCounterItems"></div>
+                </button>
                 <button id="basketClosing" class="closing hidden" onclick="closeBasket()" tabindex="0" aria-label="Warenkorb schließen">
                     <img src="assets/img/pic/close.png">
                 </button>
@@ -83,6 +85,16 @@
                                     <td id="totalAmount"></td>
                                 </tr>
                             </table>
+                        </div>
+                        <div id="">
+                            <p class="free-delivery">* Free delivery from 20€ or if collecting in person</p>
+                            <div id="collecting">
+                                <label class="switch">
+                                    <input id="delivery" type="checkbox" checked onclick="changeDeliveryCollecting()">
+                                    <span class="slider"></span>
+                                </label>
+                                <span id="collectingText">Delivering</span>
+                            </div>
                         </div>
                         <button id="orderNow" onclick='finishOrder(event)'>Buy now!</button>
                     </div>
@@ -174,11 +186,19 @@
             </section>
         </div>
     </main>
+    <nav class="bottomNav">
+        <span>&copy; 2026 Burger House</span>
+        <span>Imprint</span>
+        <span>Cookie References</span>
+    </nav>
     <footer>
-        <img src="assets/img/pic/home-dark.png" alt="Zur Startseite">
-        <img src="assets/img/pic/user-dark.png" alt="Zum Profil">
-        <img src="assets/img/pic/logo-dark.png" alt="Über uns">
-        <img src="assets/img/pic/basket-dark.png" alt="Zum Einkaufswagen" onclick="openBasket()">
+        <div id="homeImage" class="footer-icon" alt="Zur Startseite"></div>
+        <div id="userImage" class="footer-icon" alt="Zum Profil"></div>
+        <div id="logoImage" class="footer-icon" alt="Über uns"></div>
+        <div id="basketFooter">
+            <div id="counterItemsFooter"></div>
+            <div id="basketImage" class="footer-icon" alt="Zum Einkaufswagen" onclick="openBasket()"></div>
+        </div>
     </footer>
 </body>
 </html>
