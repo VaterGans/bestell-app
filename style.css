@@ -291,14 +291,14 @@ button {
     color: var(--light-orange);
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 12px;
 }
 
 .free-delivery {
     color: var(--white-font);
-    font-size: 12px;
+    font-size: 11px;
     font-style: italic;
-    margin: 12px 0 24px;
+    margin-bottom: 12px;
 }
 
 #collecting {
@@ -411,7 +411,7 @@ input:checked+.slider:before {
 #basket-with-items {
     display: flex;
     flex-direction: column;
-    gap: 36px;
+    gap: 24px;
 }
 
 .basket-animation-open {
@@ -524,7 +524,9 @@ input:checked+.slider:before {
     flex-direction: column;
     gap: 8px;
     max-height: 300px;
-    overflow: scroll;
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #aaa transparent;
 }
 
 .basketItem {
@@ -701,6 +703,7 @@ footer {
         flex: 0 1 clamp(121px, 100%, 207px);
         width: clamp(121px, 100%, 207px);
         height: 121px;
+        min-width: 121px;
     }
 
     .title-and-ingredients {
