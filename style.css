@@ -173,13 +173,6 @@ nav {
     background-color: var(--light-orange);
     border-radius: 12px;
     padding: 10px;
-}
-
-.width-closed-basket {
-    width: 713px;
-}
-
-.width-open-basket {
     width: 713px;
 }
 
@@ -229,31 +222,34 @@ nav {
 }
 
 .highlighted {
-    color: var(--primary-orange);
+    color: var(--primary-orange) !important;
 }
 
 button {
     cursor: pointer;
 }
 
+main {
+    position: relative;
+}
+
 #basket {
     position: sticky;
     top: -172px;
-    right: 0;
     display: flex;
     justify-content: center;
     z-index: 1;
 }
 
 #basketArea {
+    position: relative;
+    top: 0;
+    right: 0;
     width: 100%;
     max-width: 1440px;
 }
 
 #yourBasket {
-    position: absolute;
-    top: 172px;
-    right: 0;
     width: 435px;
     height: 894px;
     padding: 59px 59px 59px 31px;
@@ -282,6 +278,9 @@ button {
 }
 
 .yourBasket {
+    position: absolute;
+    top: 172px;
+    right: 0;
     background-color: var(--dark-grey-font);
     border-radius: 32px 0 0 32px;
     padding: 8px 16px;
@@ -372,9 +371,6 @@ input:checked+.slider:before {
 }
 
 #basketButton {
-    position: absolute;
-    top: 172px;
-    right: 0;
     width: 300px;
     height: 110px;
     background-color: var(--dark-grey-font);
@@ -387,12 +383,10 @@ input:checked+.slider:before {
 }
 
 #basketIcon {
-    position: absolute;
-    top: 172px;
-    right: 0;
     display: none;
 }
 
+#yourBasketCounterItems,
 #basketIconCounterItems {
     position: absolute;
     top: 15px;
@@ -415,7 +409,7 @@ input:checked+.slider:before {
 }
 
 .basket-animation-open {
-    animation: openBasket 1.2s forwards;
+    animation: openBasket 0.6s forwards;
 }
 
 @keyframes openBasket {
@@ -445,7 +439,7 @@ input:checked+.slider:before {
 }
 
 .basket-animation-close {
-    animation: closeBasket 1.2s forwards;
+    animation: closeBasket 0.6s forwards;
 }
 
 @keyframes closeBasket {
@@ -569,8 +563,6 @@ input:checked+.slider:before {
     cursor: pointer;
 }
 
-.basketItemPrice {}
-
 #orderNow {
     width: 100%;
     background-color: var(--primary-orange);
@@ -648,23 +640,17 @@ footer {
 
 @media (max-width: 1155px) {
 
-    .width-closed-basket {
-        width: calc(100% - 343px);
-        max-width: 713px;
-    }
-
-    .width-open-basket {
-        width: calc(100% - 435px);
-        max-width: 713px;
-    }
-}
-
-@media (max-width: 1000px) {
-
     #yourBasket {
         width: 343px;
         height: 853px;
         padding: 22px 40px;
+    }
+}
+
+@media (max-width: 1060px) {
+
+    .itemWrapper {
+        width: calc(100% - 353px) !important;
     }
 
     #orderNow {
@@ -687,16 +673,6 @@ footer {
         background-position: center;
         background-size: 30px;
         background-repeat: no-repeat;
-    }
-
-    .width-closed-basket {
-        width: calc(100% - 82px);
-        max-width: 713px;
-    }
-
-    .width-open-basket {
-        width: calc(100% - 343px);
-        max-width: 713px;
     }
 
     .itemPic {
@@ -787,7 +763,7 @@ footer {
     }
 
     .icon-animation-open {
-        animation: openIcon 1.2s forwards;
+        animation: openIcon 0.6s forwards;
     }
 
     @keyframes openIcon {
@@ -815,7 +791,7 @@ footer {
             width: 343px;
             height: 853px;
             background-size: 127px;
-            background-position-y: 293px;
+            background-position-y: 280px;
             font-size: 32px;
             padding-top: 63px;
             padding-right: 60px;
@@ -823,7 +799,7 @@ footer {
     }
 
     .icon-animation-close {
-        animation: closeIcon 1.2s forwards;
+        animation: closeIcon 0.6s forwards;
     }
 
     @keyframes closeIcon {
@@ -831,7 +807,7 @@ footer {
             width: 343px;
             height: 853px;
             background-size: 127px;
-            background-position-y: 293px;
+            background-position-y: 280px;
             font-size: 32px;
             padding-top: 63px;
             padding-right: 60px;
@@ -859,10 +835,11 @@ footer {
     }
 }
 
-@media (max-width: 785px) {
+@media (max-width: 992px) {
 
     .itemWrapper {
         flex-direction: column;
+        width: 100% !important;
     }
 
     .itemPic {
@@ -876,7 +853,7 @@ footer {
     }
 }
 
-@media (max-width: 570px) {
+@media (max-width: 992px) {
 
     #yourBasket {
         min-width: 320px;
@@ -915,7 +892,7 @@ footer {
     }
 
     .icon-animation-open {
-        animation: openBasket 1.2s forwards;
+        animation: openBasket 0.6s forwards;
     }
 
     @keyframes openBasket {
@@ -931,7 +908,7 @@ footer {
     }
 
     .icon-animation-close {
-        animation: closeBasket 1.2s forwards;
+        animation: closeBasket 0.6s forwards;
     }
 
     @keyframes closeBasket {

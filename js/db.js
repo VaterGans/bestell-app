@@ -9,34 +9,7 @@ let foods = [
                 "name": "Veggie mushroom black burger",
                 "picture": "assets/img/photo/B_veggie-mushroom-black.jpg",
                 "price": 16.90,
-                "basic_ingredients": [
-                    {
-                        "name": "Mixed green salad",
-                        "choosen": true
-                    },
-                    {
-                        "name": "Tomatoes",
-                        "choosen": true
-                    },
-                    {
-                        "name": "Edamame",
-                        "choosen": true
-                    },
-                    {
-                        "name": "Mushrooms",
-                        "choosen": true
-                    }
-                ],
-                "additional_ingredients": [
-                    {
-                        "id": 0,
-                        "name": "",
-                        "choosen": false,
-                        "price": 0.00
-                    }
-                ],
-                "inBasket": false,
-                "quantity": 0
+                "description": "Mixed green salad, Tomatoes, Edamame, Mushrooms"
             },
             {
                 "id": 12,
@@ -44,42 +17,7 @@ let foods = [
                 "name": "All meat burger",
                 "picture": "assets/img/photo/B_all-meat.jpg",
                 "price": 15.90,
-                "basic_ingredients": [
-                    {
-                        "name": "Beef",
-                        "choosen": true
-                    },
-                    {
-                        "name": "Bacon",
-                        "choosen": true
-                    },
-                    {
-                        "name": "Dill pickles",
-                        "choosen": true
-                    },
-                    {
-                        "name": "Smoked cheese",
-                        "choosen": true
-                    },
-                    {
-                        "name": "Ketchup",
-                        "choosen": true
-                    },
-                    {
-                        "name": "BBQ souse",
-                        "choosen": true
-                    }
-                ],
-                "additional_ingredients": [
-                    {
-                        "id": 0,
-                        "name": "",
-                        "choosen": false,
-                        "price": 0.00
-                    }
-                ],
-                "inBasket": false,
-                "quantity": 0
+                "description": "Beef, Bacon, Dill pickles, Smoked cheese, Ketchup"
             },
             {
                 "id": 13,
@@ -87,38 +25,8 @@ let foods = [
                 "name": "Beef red burger",
                 "picture": "assets/img/photo/B_beef-red.jpg",
                 "price": 14.90,
-                "basic_ingredients": [
-                    {
-                        "name": "Beef",
-                        "choosen": true
-                    },
-                    {
-                        "name": "Cheese",
-                        "choosen": true
-                    },
-                    {
-                        "name": "Tomatoes",
-                        "choosen": true
-                    },
-                    {
-                        "name": "Lettuce",
-                        "choosen": true
-                    },
-                    {
-                        "name": "Onion",
-                        "choosen": true
-                    }
-                ],
-                "additional_ingredients": [
-                    {
-                        "id": 0,
-                        "name": "",
-                        "choosen": false,
-                        "price": 0.00
-                    }
-                ],
-                "inBasket": false,
-                "quantity": 0
+                "description": "Beef, Cheese, Tomatoes, Lettuce, Onion",                
+                "inBasket": false
             },
             {
                 "id": 14,
@@ -126,42 +34,7 @@ let foods = [
                 "name": "Blg chicken burger",
                 "picture": "assets/img/photo/B_blg-chicken.jpg",
                 "price": 15.90,
-                "basic_ingredients": [
-                    {
-                        "name": "Chicken",
-                        "choosen": true
-                    },
-                    {
-                        "name": "Cheese",
-                        "choosen": true
-                    },
-                    {
-                        "name": "Tomatoes",
-                        "choosen": true
-                    },
-                    {
-                        "name": "Lettuce",
-                        "choosen": true
-                    },
-                    {
-                        "name": "Onion",
-                        "choosen": true
-                    },
-                    {
-                        "name": "Bell pepper",
-                        "choosen": true
-                    }
-                ],
-                "additional_ingredients": [
-                    {
-                        "id": 0,
-                        "name": "",
-                        "choosen": false,
-                        "price": 0.00
-                    }
-                ],
-                "inBasket": false,
-                "quantity": 0
+                "description": "Chicken, Cheese, Tomatoes, Lettuce, Onion, Bell pepper"
             }
         ]
     },
@@ -175,26 +48,7 @@ let foods = [
                 "name": "Pizza Margherita",
                 "picture": "assets/img/photo/P_margherita.jpg",
                 "price": 11.90,
-                "basic_ingredients": [
-                    {
-                        "name": "Tomato Sauce",
-                        "choosen": true
-                    },
-                    {
-                        "name": "Mozzarella",
-                        "choosen": true
-                    }
-                ],
-                "additional_ingredients": [
-                    {
-                        "id": 0,
-                        "name": "",
-                        "choosen": false,
-                        "price": 0.00
-                    }
-                ],
-                "inBasket": false,
-                "quantity": 0
+                "description": "Tomato Sauce, Mozzarella"
             },
             {
                 "id": 22,
@@ -202,30 +56,7 @@ let foods = [
                 "name": "Pizza Chorizo",
                 "picture": "assets/img/photo/P_chorizo.jpg",
                 "price": 13.90,
-                "basic_ingredients": [
-                    {
-                        "name": "Tomato slice",
-                        "choosen": true
-                    },
-                    {
-                        "name": "Mozzarella",
-                        "choosen": true
-                    },
-                    {
-                        "name": "Chorizo",
-                        "choosen": true
-                    }
-                ],
-                "additional_ingredients": [
-                    {
-                        "id": 0,
-                        "name": "",
-                        "choosen": false,
-                        "price": 0.00
-                    }
-                ],
-                "inBasket": false,
-                "quantity": 0
+                "description": "Tomato slice, Mozzarella, Chorizo"
             },
             {
                 "id": 23,
@@ -233,34 +64,7 @@ let foods = [
                 "name": "Funghi",
                 "picture": "assets/img/photo/P_funghi.jpg",
                 "price": 12.90,
-                "basic_ingredients": [
-                    {
-                        "name": "Red onion",
-                        "choosen": true
-                    },
-                    {
-                        "name": "Olives",
-                        "choosen": true
-                    },
-                    {
-                        "name": "Button Mushrooms",
-                        "choosen": true
-                    },
-                    {
-                        "name": "Mozzarella",
-                        "choosen": true
-                    }
-                ],
-                "additional_ingredients": [
-                    {
-                        "id": 0,
-                        "name": "",
-                        "choosen": false,
-                        "price": 0.00
-                    }
-                ],
-                "inBasket": false,
-                "quantity": 0
+                "description": "Red onion, Olives, Button Mushrooms, Mozzarella"
             },
             {
                 "id": 24,
@@ -268,38 +72,7 @@ let foods = [
                 "name": "Quattro Formaggi with Chicken",
                 "picture": "assets/img/photo/P_quattro-formaggi-w-chicken.jpg",
                 "price": 15.90,
-                "basic_ingredients": [
-                    {
-                        "name": "Chicken",
-                        "choosen": true
-                    },
-                    {
-                        "name": "Mozzarella",
-                        "choosen": true
-                    },
-                    {
-                        "name": "Gorgonzola",
-                        "choosen": true
-                    },
-                    {
-                        "name": "Fontina",
-                        "choosen": true
-                    },
-                    {
-                        "name": "Parmigiano Reggiano",
-                        "choosen": true
-                    }
-                ],
-                "additional_ingredients": [
-                    {
-                        "id": 0,
-                        "name": "",
-                        "choosen": false,
-                        "price": 0.00
-                    }
-                ],
-                "inBasket": false,
-                "quantity": 0
+                "description": "Chicken, Mozzarella, Gorgonzola, Fontina, Parmigiano Reggiano"
             }
         ]
     },
@@ -313,46 +86,7 @@ let foods = [
                 "name": "Warm beef arugula salad",
                 "picture": "assets/img/photo/S_warm-beef-arugula.jpg",
                 "price": 16.90,
-                "basic_ingredients": [
-                    {
-                        "name": "Beef",
-                        "choosen": true
-                    },
-                    {
-                        "name": "Arugula",
-                        "choosen": true
-                    },
-                    {
-                        "name": "Field salad",
-                        "choosen": true
-                    },
-                    {
-                        "name": "Greek feta",
-                        "choosen": true
-                    },
-                    {
-                        "name": "Cherry tomatoes",
-                        "choosen": true
-                    },
-                    {
-                        "name": "Sun-dried Tomatoes",
-                        "choosen": true
-                    },
-                    {
-                        "name": "Balsamic-vinegar dressing",
-                        "choosen": true
-                    }
-                ],
-                "additional_ingredients": [
-                    {
-                        "id": 0,
-                        "name": "",
-                        "choosen": false,
-                        "price": 0.00
-                    }
-                ],
-                "inBasket": false,
-                "quantity": 0
+                "description": "Beef, Arugula, Field salad, Greek feta, Cherry tomatoes, Sun-dried Tomatoes, Balsamic-vinegar dressing"
             },
             {
                 "id": 32,
@@ -360,38 +94,7 @@ let foods = [
                 "name": "Mini green Salad",
                 "picture": "assets/img/photo/S_Mini-green.jpg",
                 "price": 7.90,
-                "basic_ingredients": [
-                    {
-                        "name": "Green salad",
-                        "choosen": true
-                    },
-                    {
-                        "name": "Cucumber",
-                        "choosen": true
-                    },
-                    {
-                        "name": "Carrots",
-                        "choosen": true
-                    },
-                    {
-                        "name": "Parsley",
-                        "choosen": true
-                    },
-                    {
-                        "name": "Radishes",
-                        "choosen": true
-                    }
-                ],
-                "additional_ingredients": [
-                    {
-                        "id": 0,
-                        "name": "",
-                        "choosen": false,
-                        "price": 0.00
-                    }
-                ],
-                "inBasket": false,
-                "quantity": 0
+                "description": "Green salad, Cucumber, Carrots, Parsley, Radishes"
             },
             {
                 "id": 33,
@@ -399,46 +102,7 @@ let foods = [
                 "name": "Green Salad with sea food",
                 "picture": "assets/img/photo/S_Green-w-sea-food.jpg",
                 "price": 16.90,
-                "basic_ingredients": [
-                    {
-                        "name": "Mixed greens",
-                        "choosen": true
-                    },
-                    {
-                        "name": "Cherry tomatoes",
-                        "choosen": true
-                    },
-                    {
-                        "name": "Red onion",
-                        "choosen": true
-                    },
-                    {
-                        "name": "Mussels",
-                        "choosen": true
-                    },
-                    {
-                        "name": "Squid rings",
-                        "choosen": true
-                    },
-                    {
-                        "name": "Shrimp",
-                        "choosen": true
-                    },
-                    {
-                        "name": "Dijon mustard-lemon dressing with dill",
-                        "choosen": true
-                    }
-                ],
-                "additional_ingredients": [
-                    {
-                        "id": 0,
-                        "name": "",
-                        "choosen": false,
-                        "price": .90
-                    }
-                ],
-                "inBasket": false,
-                "quantity": 0
+                "description": "Mixed greens, Cherry tomatoes, Red onion, Mussels, Squid rings, Shrimp, Dijon mustard-lemon dressing with dill"
             },
             {
                 "id": 34,
@@ -446,66 +110,10 @@ let foods = [
                 "name": "Vegan green salad with tofu",
                 "picture": "assets/img/photo/S_vegan-green-w-tofu.jpg",
                 "price": 14.90,
-                "basic_ingredients": [
-                    {
-                        "name": "Green salad",
-                        "choosen": true
-                    },
-                    {
-                        "name": "Cherry tomatoes",
-                        "choosen": true
-                    },
-                    {
-                        "name": "Cucumber",
-                        "choosen": true
-                    },
-                    {
-                        "name": "Baby spinach",
-                        "choosen": true
-                    },
-                    {
-                        "name": "Edamame",
-                        "choosen": true
-                    },
-                    {
-                        "name": "Radishes",
-                        "choosen": true
-                    },
-                    {
-                        "name": "Bittercress",
-                        "choosen": true
-                    },
-                    {
-                        "name": "Tofu",
-                        "choosen": true
-                    },
-                    {
-                        "name": "Peanuts",
-                        "choosen": true
-                    }
-                ],
-                "additional_ingredients": [
-                    {
-                        "id": 0,
-                        "name": "",
-                        "choosen": false,
-                        "price": 0.00
-                    }
-                ],
-                "inBasket": false,
-                "quantity": 0
+                "description": "Green salad, Cherry tomatoes, Cucumber, Baby spinach, Edamame, Radishes, Bittercress, Tofu, Peanuts"
             }
         ]
     }
 ];
-
-let addedIngredients = [
-    {
-        "id": 1,
-        "name": "",
-        "choosen": false,
-        "price": 0.00
-    },
-]
 
 let basket = [];

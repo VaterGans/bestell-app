@@ -17,11 +17,11 @@ function templateEndofCategory(){
 }
 
 function templateItem(currentItem){
-    return `<div class="itemWrapper width-closed-basket">
+    return `<div class="itemWrapper">
             <img src="${currentItem.picture}" class="itemPic">
             <div class="title-and-ingredients flex col">
                 <div class="itemTitle">${currentItem.name}</div>
-                <div class="itemIngredients">${currentItem.basic_ingredients.map(ingredient => ingredient.name).join(", ")}</div>
+                <div class="itemIngredients">${currentItem.description}</div>
             </div>
             <div class="price-and-basketButton flex col">
                 <div class="itemPrice">${currentItem.price.toLocaleString("de-DE", { minimumFractionDigits: 2 })} €</div>
@@ -30,15 +30,15 @@ function templateItem(currentItem){
         </div>`
 }
 
-function templateBasketItem(currentBasketItem, trashA, trashB, indexBasket){
+function templateBasketItem(currentBasketItem, trashButtonAboveRight, trashButtonInsteadOfMinus, indexBasket){
     return `<div id="basketItem${currentBasketItem.id}" class="basketItem">
                 <div id="basketItemNameAndTrashArea">
                     <div id="basketItemName${currentBasketItem.id}" class="basketItemName">${currentBasketItem.name}</div>
-                    ${trashA}
+                    ${trashButtonAboveRight}
                 </div>
                 <div id="basket_quantity-and-price${currentBasketItem.id}" class="basket_quantity-and-price">
                     <div id="basketItemQuantity${currentBasketItem.id}" class="basketItemQuantity">
-                        ${trashB}
+                        ${trashButtonInsteadOfMinus}
                         <span>${currentBasketItem.quantity}</span>
                         <span id="increaseByOneButton${currentBasketItem.id}" onclick="increaseItemByOne(${indexBasket})">+</span>
                         </div>

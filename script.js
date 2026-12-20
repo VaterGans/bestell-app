@@ -5,6 +5,7 @@ let basketWithItems = document.getElementById("basket-with-items");
 let basketButton = document.getElementById("basketButton");
 let basketIcon = document.getElementById("basketIcon");
 let basketIconCounterItems = document.getElementById("basketIconCounterItems");
+let yourBasketCounterItems = document.getElementById("yourBasketCounterItems");
 let yourBasket = document.getElementById("yourBasket");
 let basketClosing = document.getElementById("basketClosing");
 let bill = document.getElementById("bill");
@@ -47,19 +48,15 @@ function renderItems(currentCategory) {
     return listofItems;
 }
 
-function basicIngredients() {
-    for (let indexIngredients = 0; Ingredients < array.length; Ingredients++) {
-        const element = array[Ingredients];
-    }
-}
-
 function moveItemsToBasket(id) {
     let itemInJson = getItemInJson(id);
-    isItemAlreadyInBasket(itemInJson);
-    changeToAdded(id, itemInJson);
+    basketButton.classList.add("highlighted");
+    let currentId = isItemAlreadyInBasket(itemInJson);
+    changeToAdded(currentId, itemInJson);
     renderBasket(basket);
     updateBasketIcon();
     updateBasketItemAmount();
+
 }
 
 function getItemInJson(id) {
@@ -70,19 +67,28 @@ function getItemInJson(id) {
 }
 
 function isItemAlreadyInBasket(currentItem) {
-    if (currentItem.inBasket == false) {
-        currentItem.inBasket = true;
-        currentItem.quantity++;
-        basket.push(currentItem);
+    let existingItem = basket.find(item => item.id === currentItem.id);
+
+    if (existingItem) {
+        existingItem.quantity++;
     } else {
-        currentItem.quantity++;
+        basket.push({
+            id: currentItem.id,
+            name: currentItem.name,
+            picture: currentItem.picture,
+            price: currentItem.price,
+            quantity: 1
+        });
     }
+    return currentItem.id;
 }
 
-function changeToAdded(id, itemInJson) {
-    let added = document.getElementById(id)
+function changeToAdded(currentId, itemInBasket) {
+    let added = document.getElementById(currentId)
+    let existingItem = basket.find(item => item.id === itemInBasket.id);
     added.classList.add("highlighted");
-    added.innerHTML = "added " + itemInJson.quantity;
+    console.log(basket);
+    added.innerHTML = "added " + existingItem.quantity;
 }
 
 function clearBasket(basket) {
@@ -95,13 +101,16 @@ function clearBasket(basket) {
     renderMenu();
 }
 
-function renderAdded(id, quantity) {
+function renderAdded(id) {
     let added = document.getElementById(id);
-    if (quantity == 0) {
+    let itemInBasket = basket.find(item => item.id === id);
+
+    if (!itemInBasket || itemInBasket.quantity === 0) {
         added.innerHTML = "Add to basket";
         added.classList.remove("highlighted");
     } else {
-        added.innerHTML = "added " + quantity;
+        added.innerHTML = "added " + itemInBasket.quantity;
+        added.classList.add("highlighted");
     }
 }
 
@@ -116,16 +125,17 @@ function changeBasket(basket) {
     if (basket.length == 0) {
         basketWithItems.classList.add("hidden");
         emptyBasket.classList.remove("hidden");
+        basketButton.classList.remove("highlighted")
     } else {
         renderBasket(basket);
     }
 }
 
-function removeFromBasket(indexBasket, id) {
-    let itemInJson = setBackItem(id);
+function removeFromBasket(indexBasket, id) {/* 
+    let itemInJson = setBackItem(id); */
     basket.splice(indexBasket, 1);
     changeBasket(basket);
-    renderAdded(id, itemInJson.quantity);
+    renderAdded(id);
     updateBasketIcon();
     updateBasketItemAmount();
 }
@@ -148,13 +158,13 @@ function renderBasketItemArea(basket) {
     basketItemArea.innerHTML = "";
     for (let indexBasket = 0; indexBasket < basket.length; indexBasket++) {
         let currentBasketItem = basket[indexBasket];
-        let trashA = showTrashA(currentBasketItem, indexBasket);
-        let trashB = showTrashB(currentBasketItem, indexBasket);
-        basketItemArea.innerHTML += templateBasketItem(currentBasketItem, trashA, trashB, indexBasket);
+        let trashButtonAboveRight = showTrashButtonAboveRight(currentBasketItem, indexBasket);
+        let trashButtonInsteadOfMinus = showTrashButtonInsteadOfMinus(currentBasketItem, indexBasket);
+        basketItemArea.innerHTML += templateBasketItem(currentBasketItem, trashButtonAboveRight, trashButtonInsteadOfMinus, indexBasket);
     }
 }
 
-function showTrashA(currentBasketItem, indexBasket) {
+function showTrashButtonAboveRight(currentBasketItem, indexBasket) {
     let output;
     if (currentBasketItem.quantity <= 1) {
         output = "";
@@ -164,7 +174,7 @@ function showTrashA(currentBasketItem, indexBasket) {
     return output;
 }
 
-function showTrashB(currentBasketItem, indexBasket) {
+function showTrashButtonInsteadOfMinus(currentBasketItem, indexBasket) {
     let output;
     if (currentBasketItem.quantity > 1) {
         output = `<span id="decreaseByOneButton${currentBasketItem.id}" onclick="decreaseItemByOne(${indexBasket})">-</span>`;
@@ -179,7 +189,7 @@ function increaseItemByOne(index) {
     renderBasket(basket);
     let id = basket[index].id;
     let quantity = basket[index].quantity;
-    renderAdded(id, quantity);
+    renderAdded(id);
     updateBasketIcon();
     updateBasketItemAmount();
 }
@@ -189,7 +199,7 @@ function decreaseItemByOne(index) {
     renderBasket(basket);
     let id = basket[index].id;
     let quantity = basket[index].quantity;
-    renderAdded(id, quantity);
+    renderAdded(id);
     updateBasketIcon();
     updateBasketItemAmount();
 }
@@ -264,10 +274,7 @@ function stayOpen(event) {
 function openBasket() {
     basketButton.classList.add("basket-animation-open");
     basketIcon.classList.add("icon-animation-open");
-    for (let item of itemWrapper) {
-        item.classList.remove("width-closed-basket");
-        item.classList.add("width-open-basket");
-    }
+    basketImage.onclick = closeBasket;
     setTimeout(() => {
         basketButton.classList.add("hidden");
         basketIcon.classList.add("hidden");
@@ -275,7 +282,7 @@ function openBasket() {
         basketClosing.classList.remove("hidden");
         basketButton.classList.remove("basket-animation-open");
         basketIcon.classList.remove("icon-animation-open");
-    }, 1200);
+    }, 600);
 }
 
 function closeBasket() {
@@ -285,14 +292,11 @@ function closeBasket() {
     basketIcon.classList.remove("hidden");
     basketIcon.classList.add("icon-animation-close");
     basketClosing.classList.add("hidden");
-    for (let item of itemWrapper) {
-        item.classList.add("width-closed-basket");
-        item.classList.remove("width-open-basket");
-    }
+    basketImage.onclick = openBasket;
     setTimeout(function () {
         basketButton.classList.remove("basket-animation-close");
         basketIcon.classList.remove("icon-animation-close");
-    }, 1200);
+    }, 600);
 }
 
 function getCurrentBasketTotalItems() {
@@ -316,11 +320,14 @@ function updateBasketIcon() {
 function updateBasketItemAmount() {
     counterItemsFooter.innerHTML = getCurrentBasketTotalItems();
     basketIconCounterItems.innerHTML = getCurrentBasketTotalItems();
+    yourBasketCounterItems.innerHTML = getCurrentBasketTotalItems();
     if (getCurrentBasketTotalItems() == 0) {
         counterItemsFooter.style.visibility = "hidden";
         basketIconCounterItems.style.visibility = "hidden";
+        yourBasketCounterItems.style.visibility = "hidden";
     } else {
         counterItemsFooter.style.visibility = "visible";
         basketIconCounterItems.style.visibility = "visible";
+        yourBasketCounterItems.style.visibility = "visible";
     }
 }
